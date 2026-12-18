@@ -10,8 +10,10 @@
 #define BIT_WIDTH 32
 
 void clear_input_buffer(void){
+
     int c;
     while((c = getchar()) != '\n' && c != EOF );
+
 }
 
 uint32_t read_uint(void){
@@ -63,7 +65,8 @@ uint32_t read_uint(void){
         }
 
         return (uint32_t)val;
-    }   
+    }  
+
 }
 
 bool is_valid_bit_index(int pos){
@@ -73,6 +76,7 @@ bool is_valid_bit_index(int pos){
     else{
         return false;
     }
+
 }
 
 int read_bit_index(void){
@@ -127,7 +131,9 @@ int read_bit_index(void){
         }
 
         return (int)val;
+
     }
+
 }
 
 int get_bit(uint32_t value, int pos){
@@ -137,8 +143,16 @@ int get_bit(uint32_t value, int pos){
     }
 
     uint32_t bit = (value >> pos) & 1U;
-    return (int)bit;
+    return (int)bit;   
+
 }
+
+void print_unsigned_decimal(uint32_t value){
+
+    printf("Unsigned decimal : %u\n", value);
+
+}
+
 
 int main(void){
 
