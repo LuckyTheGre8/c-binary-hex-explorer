@@ -65,6 +65,15 @@ uint32_t read_uint(void){
     }   
 }
 
+bool is_valid_bit_index(int pos){
+    if(pos>=0 && pos< BIT_WIDTH){
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+
 int main(void){
 
     printf("Hello World\n");
