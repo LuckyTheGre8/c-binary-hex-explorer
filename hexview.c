@@ -130,6 +130,16 @@ int read_bit_index(void){
     }
 }
 
+int get_bit(uint32_t value, int pos){
+
+    if(!is_valid_bit_index(pos)){
+        return -1;
+    }
+
+    uint32_t bit = (value >> pos) & 1U;
+    return (int)bit;
+}
+
 int main(void){
 
     printf("Hello World\n");
