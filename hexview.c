@@ -4,6 +4,7 @@
 #include<stdbool.h>
 #include<errno.h>
 #include<string.h>
+#include<limits.h>
 
 
 #define BIT_WIDTH 32
@@ -71,6 +72,61 @@ bool is_valid_bit_index(int pos){
     }
     else{
         return false;
+    }
+}
+
+int read_bit_index(void){
+    
+    char buf[64];
+
+    while(1){
+        printf("Enter bit index (0..31) : ");
+
+        if (fgets(buf, sizeof(buf), stdin) == NULL){
+            printf("\nEOF reached. \n");
+            return -1;
+        }
+
+        if(strchr(buf, '\n') == NULL){
+            clear_input_buffer();
+            printf("Input too long. PLease try again.\n");
+            continue;
+        }
+
+        const char *p = buf;
+
+        while(*p == ' ' || *p == '\t'){
+            p++;
+        }
+
+        if(*p == '\n' || *p == '\0'){
+            printf("Empty input. Please enter a bit index.\n");
+            continue;
+        }
+
+        errno = 0;
+        char *endptr = NULL;
+        long val = strtol(p, &endptr, 10);
+        
+        while(*endptr == ' ' || *endptr == '\t'){
+            endptr++;
+        }
+
+        if (endptr == p || (*endptr != '\n' && *endptr != '\0')) {
+            printf("Invalid input. Please enter an integer.\n");
+            continue;
+        }
+        if (errno == ERANGE || val < INT_MIN || val > INT_MAX) {
+            printf("Number out of range.\n");
+            continue;
+        }
+
+        if (!is_valid_bit_index((int)val)) {
+            printf("Bit index must be between 0 and %d.\n", BIT_WIDTH - 1);
+            continue;
+        }
+
+        return (int)val;
     }
 }
 
