@@ -157,6 +157,12 @@ void print_signed_decimal(uint32_t value){
 
     int32_t signed_val = (int32_t)value;
     printf("Signed decimal   : %d\n", signed_val);
+
+}
+
+void print_hexadecimal(uint32_t value){
+
+    printf("Hexadecimal      : 0x%08X\n", value);
     
 }
 
