@@ -2,6 +2,9 @@
 #include<stdint.h>
 #include<stdlib.h>
 #include<stdbool.h>
+#include<errno.h>
+#include<string.h>
+
 
 #define BIT_WIDTH 32
 
@@ -10,6 +13,57 @@ void clear_input_buffer(void){
     while((c = getchar()) != '\n' && c != EOF );
 }
 
+uint32_t read_uint(void){
+    char buf[64];
+    while(1){
+        printf("Enter an unsigned 32-bit integer (0..4294967295): ");
+        if(fgets(buf, sizeof(buf), stdin) == NULL){
+            printf("\nEOF reached. Defaulting to 0.\n");
+            return 0;
+        }
+
+        if (strchr(buf, '\n') == NULL)
+        {
+            clear_input_buffer();
+            printf("Input too long. Please try again.\n");
+            continue;
+        }
+
+        const char *p = buf;
+        
+        while(*p == ' '|| *p == '\t'){
+            p++;
+        }
+
+        if(*p == '\n' || *p == '\0'){
+            printf("Empty input. Please enter a number.\n");
+            continue;
+        }
+        if (*p == '-') {
+            printf("Negative numbers are not allowed.\n");
+            continue;
+        }
+
+        errno = 0;
+        char *endptr = NULL;
+        unsigned long val = strtoul(p, &endptr, 10);
+
+        while(*endptr == ' ' || *endptr == '\t'){
+            endptr++;
+        }
+            if (endptr == p || (*endptr != '\n' && *endptr != '\0')) {
+            printf("Invalid number. Please enter digits only.\n");
+            continue;
+        }
+
+        if (errno == ERANGE || val > UINT32_MAX) {
+            printf("Out of range. Enter a value between 0 and 4294967295.\n");
+            continue;
+        }
+
+        return (uint32_t)val;
+    }   
+}
 
 int main(void){
 
