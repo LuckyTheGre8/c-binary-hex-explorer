@@ -220,6 +220,18 @@ void print_bit_table(uint32_t value){
 
 }
 
+void print_value_summary(uint32_t value){
+
+    printf("\n=== Value Summary ===\n");
+    print_unsigned_decimal(value);
+    print_signed_decimal(value);
+    print_hexadecimal(value);
+    print_binary(value);
+    print_bit_table(value);
+    printf("=====================\n");
+
+}
+
 
 int main(void){
 
