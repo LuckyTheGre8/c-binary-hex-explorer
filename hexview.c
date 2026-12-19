@@ -196,6 +196,19 @@ void print_bit_indices(int high, int low){
     putchar('\n');
 }
 
+void print_bit_values(uint32_t value, int high, int low){
+
+    printf("Val :");
+
+    for(int i = high; i>=low; i--){
+        printf("%2d ", get_bit(value, i));
+        if(i>low && i%4==0){
+            putchar(' ');
+        }
+    }
+    putchar('\n');
+}
+
 
 int main(void){
 
