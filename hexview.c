@@ -166,6 +166,21 @@ void print_hexadecimal(uint32_t value){
     
 }
 
+void print_binary(uint32_t value){
+
+    printf("Binary           : ");
+    for (int i = BIT_WIDTH - 1; i >= 0; i--) {
+        printf("%d", get_bit(value, i));
+
+        if(i>0 && i%4 == 0){
+            putchar(' ');
+        }
+
+    }
+
+    putchar('\n');
+}
+
 
 int main(void){
 
