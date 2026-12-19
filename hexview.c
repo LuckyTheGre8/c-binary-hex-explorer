@@ -181,6 +181,21 @@ void print_binary(uint32_t value){
     putchar('\n');
 }
 
+void print_bit_indices(int high, int low){
+
+    printf("Bit: ");
+    for(int i = high; i>= low; i--){
+        printf("%2d ", i);
+
+        if(i>low && i%4==0){
+            putchar(' ');
+        }
+
+    }
+
+    putchar('\n');
+}
+
 
 int main(void){
 
