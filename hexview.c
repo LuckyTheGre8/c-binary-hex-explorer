@@ -209,6 +209,17 @@ void print_bit_values(uint32_t value, int high, int low){
     putchar('\n');
 }
 
+void print_bit_table(uint32_t value){
+
+    printf("\nBit Table:\n");
+    print_bit_indices(31,16);
+    print_bit_values(value, 31, 16);
+    putchar('\n');
+    print_bit_indices(15,0);
+    print_bit_values(value, 15, 0);
+
+}
+
 
 int main(void){
 
