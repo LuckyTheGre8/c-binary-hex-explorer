@@ -326,6 +326,27 @@ int read_menu_choice(void){
     }
 }
 
+uint32_t handle_bit_operation(uint32_t value, int choice) {
+    int pos = read_bit_index();
+    if (pos < 0) {
+        return value;
+    }
+
+    switch (choice) {
+        case 1:
+            print_mask_preview("SET (OR)", 1U << pos);
+            return set_bit(value, pos);
+        case 2:
+            print_mask_preview("CLEAR (AND NOT)", ~(1U << pos));
+            return clear_bit(value, pos);
+        case 3:
+            print_mask_preview("TOGGLE (XOR)", 1U << pos);
+            return toggle_bit(value, pos);
+        default:
+            return value;
+    }
+}
+
 int main(void){
 
     printf("Hello World\n");
