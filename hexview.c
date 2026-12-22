@@ -280,6 +280,52 @@ void print_menu(void) {
     printf("  0. Quit\n");
 }
 
+int read_menu_choice(void){
+    char buf[64];
+
+    while(1){
+        printf("Choice (0..6): ");
+        if(fgets(buf, sizeof(buf), stdin) == NULL){
+            printf("\nEOF reached. Exiting.\n");
+            return 0;
+        }
+        if (strchr(buf, '\n') == NULL) {
+            clear_input_buffer();
+            printf("Input too long. Please try again.\n");
+            continue;
+        }
+         const char *p = buf;
+        while (*p == ' ' || *p == '\t') {
+            p++;
+        }
+
+        if (*p == '\n' || *p == '\0') {
+            printf("Empty input. Please enter a choice.\n");
+            continue;
+        }
+
+        errno = 0;
+        char *endptr = NULL;
+        long val = strtol(p, &endptr, 10);
+
+        while (*endptr == ' ' || *endptr == '\t') {
+            endptr++;
+        }
+
+        if (endptr == p || (*endptr != '\n' && *endptr != '\0')) {
+            printf("Invalid input. Please enter a number from 0 to 6.\n");
+            continue;
+        }
+
+        if (errno == ERANGE || val < 0 || val > 6) {
+            printf("Please choose a number between 0 and 6.\n");
+            continue;
+        }
+
+        return (int)val;    
+    }
+}
+
 int main(void){
 
     printf("Hello World\n");
