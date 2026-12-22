@@ -262,6 +262,13 @@ uint32_t toggle_bit(uint32_t value, int pos){
 
 }
 
+void print_mask_preview(const char *op_name, uint32_t mask){
+    printf("\nOperation        : %s\n", op_name);
+    printf("Mask (hex)       : 0x%08X\n", mask);
+    print_binary(mask);
+
+}
+
 int main(void){
 
     printf("Hello World\n");
