@@ -249,7 +249,17 @@ uint32_t clear_bit(uint32_t value, int pos){
 
     uint32_t mask = ~(1U << pos);
     return value&mask;
-    
+
+}
+
+uint32_t toggle_bit(uint32_t value, int pos){
+    if (!is_valid_bit_index(pos)){
+        return value;
+    }
+
+    uint32_t mask = 1U << pos;
+    return value^mask;
+
 }
 
 int main(void){
