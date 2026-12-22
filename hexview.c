@@ -232,6 +232,16 @@ void print_value_summary(uint32_t value){
 
 }
 
+uint32_t set_bit(uint32_t value, int pos){
+    if (!is_valid_bit_index(pos)) {
+        return value;
+    }
+
+    uint32_t mask = 1U << pos;
+    return value | mask;
+    
+}
+
 
 int main(void){
 
