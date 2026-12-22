@@ -269,6 +269,17 @@ void print_mask_preview(const char *op_name, uint32_t mask){
 
 }
 
+void print_menu(void) {
+    printf("\nChoose an action:\n");
+    printf("  1. Set a bit (OR)\n");
+    printf("  2. Clear a bit (AND NOT)\n");
+    printf("  3. Toggle a bit (XOR)\n");
+    printf("  4. Enter a new value\n");
+    printf("  5. Inspect memory bytes\n");
+    printf("  6. Endianness explanation\n");
+    printf("  0. Quit\n");
+}
+
 int main(void){
 
     printf("Hello World\n");
