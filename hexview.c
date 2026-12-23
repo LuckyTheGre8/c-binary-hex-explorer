@@ -347,6 +347,15 @@ uint32_t handle_bit_operation(uint32_t value, int choice) {
     }
 }
 
+void print_memory_bytes(uint32_t value) {
+    const unsigned char *bytes = (const unsigned char *)&value;
+
+    printf("\nMemory Bytes (in address order):\n");
+    for (size_t i = 0; i < sizeof(value); i++) {
+        printf("  Offset +%zu : 0x%02X\n", i, bytes[i]);
+    }
+}
+
 int main(void) {
     printf("=== Binary and Hex Explorer ===\n");
     uint32_t value = read_uint();
