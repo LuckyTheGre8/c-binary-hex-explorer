@@ -347,9 +347,29 @@ uint32_t handle_bit_operation(uint32_t value, int choice) {
     }
 }
 
-int main(void){
+int main(void) {
+    printf("=== Binary and Hex Explorer ===\n");
+    uint32_t value = read_uint();
 
-    printf("Hello World\n");
-    
+    while (1) {
+        print_value_summary(value);
+        print_menu();
+        int choice = read_menu_choice();
+
+        if (choice == 0) {
+            printf("Goodbye!\n");
+            break;
+        } else if (choice >= 1 && choice <= 3) {
+            value = handle_bit_operation(value, choice);
+        } else if (choice == 4) {
+            value = read_uint();
+        } else if (choice == 5) {
+            printf("\n[Memory byte inspection coming soon.]\n");
+        } else if (choice == 6) {
+            printf("\n[Endianness explanation coming soon.]\n");
+        }
+    }
+
     return 0;
 }
+
