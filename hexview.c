@@ -372,6 +372,28 @@ bool is_little_endian(void) {
     return bytes[0] == 0x04U;
 }
 
+void print_endianness_explanation(void) {
+    printf("\n=== Endianness ===\n");
+    if (is_little_endian()) {
+        printf("Detected byte order: Little-Endian\n");
+    } else {
+        printf("Detected byte order: Big-Endian\n");
+    }
+
+    printf("\nHow 0x01020304 is stored across 4 consecutive bytes:\n");
+    printf("  Little-Endian : 04 03 02 01 (least-significant byte first)\n");
+    printf("  Big-Endian    : 01 02 03 04 (most-significant byte first)\n");
+
+    printf("\nWhy byte order differs between systems:\n");
+    printf("  - Little-Endian (x86/x64, most ARM) places the LSB at the lowest\n");
+    printf("    address, simplifying arithmetic carry logic and casting to\n");
+    printf("    smaller integer types at the same address.\n");
+    printf("  - Big-Endian (network protocols, legacy mainframes) stores the\n");
+    printf("    MSB first, matching human reading order and making byte-by-byte\n");
+    printf("    comparisons natural from the first byte.\n");
+    printf("==================\n");
+}
+
 int main(void) {
     printf("=== Binary and Hex Explorer ===\n");
     uint32_t value = read_uint();
