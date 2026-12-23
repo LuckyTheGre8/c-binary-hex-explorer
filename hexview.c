@@ -410,10 +410,11 @@ int main(void) {
             value = handle_bit_operation(value, choice);
         } else if (choice == 4) {
             value = read_uint();
-        } else if (choice == 5) {
-            printf("\n[Memory byte inspection coming soon.]\n");
+                } else if (choice == 5) {
+            print_memory_bytes(value);
+            print_byte_addresses(value);
         } else if (choice == 6) {
-            printf("\n[Endianness explanation coming soon.]\n");
+            print_endianness_explanation();
         }
     }
 
