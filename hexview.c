@@ -366,6 +366,12 @@ void print_byte_addresses(uint32_t value) {
     }
 }
 
+bool is_little_endian(void) {
+    uint32_t sample = 0x01020304U;
+    const unsigned char *bytes = (const unsigned char *)&sample;
+    return bytes[0] == 0x04U;
+}
+
 int main(void) {
     printf("=== Binary and Hex Explorer ===\n");
     uint32_t value = read_uint();
