@@ -356,6 +356,16 @@ void print_memory_bytes(uint32_t value) {
     }
 }
 
+void print_byte_addresses(uint32_t value) {
+    const unsigned char *bytes = (const unsigned char *)&value;
+
+    printf("\nMemory Byte Addresses:\n");
+    for (size_t i = 0; i < sizeof(value); i++) {
+        printf("  Addr %p (offset +%zu) : 0x%02X\n",
+               (const void *)(bytes + i), i, bytes[i]);
+    }
+}
+
 int main(void) {
     printf("=== Binary and Hex Explorer ===\n");
     uint32_t value = read_uint();
