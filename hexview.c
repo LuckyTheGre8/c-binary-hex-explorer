@@ -389,12 +389,12 @@ void print_endianness_explanation(void) {
     printf("    address, simplifying arithmetic carry logic and casting to\n");
     printf("    smaller integer types at the same address.\n");
     printf("  - Big-Endian (network protocols, legacy mainframes) stores the\n");
-    printf("    MSB first, matching human reading order and making byte-by-byte\n");
     printf("    comparisons natural from the first byte.\n");
     printf("==================\n");
 }
 
 int main(void) {
+    printf("Hello\n");
     printf("=== Binary and Hex Explorer ===\n");
     uint32_t value = read_uint();
 
