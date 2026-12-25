@@ -394,7 +394,7 @@ void print_endianness_explanation(void) {
 }
 
 int main(void) {
-    printf("Hello\n");
+    printf("Hello world\n");
     printf("=== Binary and Hex Explorer ===\n");
     uint32_t value = read_uint();
 
